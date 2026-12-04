@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера в DevOps | Роадмап</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: bold; font-size: 1.2rem;">DevOps Career</a>
+        <button class="menu-toggle" aria-label="Открыть меню">☰</button>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="roadmap.html">Роадмап</a></li>
+            <li><a href="skills.html">Навыки</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="practice.html">Практика</a></li>
+            <li><a href="resources.html">Ресурсы</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Роадмап развития</h1>
+        <p>Пошаговый план перехода на новый уровень. На каждом этапе указаны ключевые навыки и типовой практический кейс.</p>
+
+        <h2>Junior DevOps</h2>
+        <div class="card">
+            <h3>Что нужно знать:</h3>
+            <p>Linux (командная строка, systemd, логи), Сети (TCP/IP, DNS, HTTP), Git, Bash-скрипты, основы Docker.</p>
+            <h3>Типовой кейс:</h3>
+            <p>Написать Bash-скрипт для бэкапа директории, упаковать простое приложение в Docker, настроить базовый GitHub Actions (запуск тестов).</p>
+        </div>
+
+        <h2>Middle DevOps</h2>
+        <div class="card">
+            <h3>Что нужно знать:</h3>
+            <p>Nginx (как reverse proxy, SSL), Ansible/Terraform, CI/CD пайплайны (сборка, деплой), Prometheus/Grafana, PostgreSQL.</p>
+            <h3>Типовой кейс:</h3>
+            <p>Развернуть VPS с нуля через Ansible, настроить Nginx с SSL, автоматизировать деплой приложения через GitHub Actions на сервер, настроить сбор метрик.</p>
+        </div>
+
+        <h2>Senior DevOps / SRE</h2>
+        <div class="card">
+            <h3>Что нужно знать:</h3>
+            <p>Kubernetes, Service Mesh (Istio), архитектура микросервисов, HA (High Availability), Disaster Recovery, безопасность (Vault, IAM).</p>
+            <h3>Типовой кейс:</h3>
+            <p>Спроектировать отказоустойчивый кластер K8s, внедрить GitOps (ArgoCD), настроить политики безопасности и автоматическое масштабирование под нагрузкой.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© DevOps Engineer. Учебный проект.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера в DevOps | Навыки</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: bold; font-size: 1.2rem;">DevOps Career</a>
+        <button class="menu-toggle" aria-label="Открыть меню">☰</button>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="roadmap.html">Роадмап</a></li>
+            <li><a href="skills.html">Навыки</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="practice.html">Практика</a></li>
+            <li><a href="resources.html">Ресурсы</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Матрица навыков</h1>
+        <p>Что учить в первую очередь, а что можно отложить. Категории оценены по шкале важности.</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Linux</h3>
+                <p><span class="badge badge-must">Must</span> Командная строка, права доступа, systemd, логи, процессы, пакетные менеджеры.</p>
+            </div>
+            <div class="card">
+                <h3>Сети</h3>
+                <p><span class="badge badge-must">Must</span> TCP/IP, DNS, HTTP/HTTPS, маршрутизация, iptables/ufw, tcpdump.</p>
+            </div>
+            <div class="card">
+                <h3>Контейнеры</h3>
+                <p><span class="badge badge-must">Must</span> Docker (сборка образов, volumes, networks), Docker Compose.</p>
+            </div>
+            <div class="card">
+                <h3>CI/CD</h3>
+                <p><span class="badge badge-must">Must</span> GitHub Actions / GitLab CI, пайплайны, артефакты.</p>
+            </div>
+            <div class="card">
+                <h3>IaC (Инфраструктура как код)</h3>
+                <p><span class="badge badge-nice">Nice</span> Terraform, Ansible, управление состоянием.</p>
+            </div>
+            <div class="card">
+                <h3>Мониторинг</h3>
+                <p><span class="badge badge-nice">Nice</span> Prometheus, Grafana, сбор логов (ELK/Loki), алертинг.</p>
+            </div>
+            <div class="card">
+                <h3>Облака</h3>
+                <p><span class="badge badge-nice">Nice</span> AWS (EC2, S3, IAM) или Yandex Cloud, базовое понимание VPC.</p>
+            </div>
+            <div class="card">
+                <h3>Безопасность</h3>
+                <p><span class="badge badge-later">Later</span> Secrets management (Vault), сканирование уязвимостей, IAM, Zero Trust.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© DevOps Engineer. Учебный проект.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

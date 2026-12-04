@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера в DevOps | Практика</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: bold; font-size: 1.2rem;">DevOps Career</a>
+        <button class="menu-toggle" aria-label="Открыть меню">☰</button>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="roadmap.html">Роадмап</a></li>
+            <li><a href="skills.html">Навыки</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="practice.html">Практика</a></li>
+            <li><a href="resources.html">Ресурсы</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Как получать практический опыт</h1>
+        <p>Теория без практики мертва. Вот где можно набить шишки без риска уронить продакшн.</p>
+
+        <div class="card">
+            <h3>Свой VPS (виртуальный сервер)</h3>
+            <p>Арендуйте самый дешевый сервер (за $3-5 в месяц). Установите ОС, настройте SSH-ключи, закройте все лишние порты, разверните Nginx и повесьте свой сайт. Это база.</p>
+        </div>
+
+        <div class="card">
+            <h3>Home Lab (домашняя лаборатория)</h3>
+            <p>Если есть мощный ПК — поднимите Proxmox или VirtualBox. Создайте несколько виртуальных машин и попробуйте объединить их в сеть, настроить локальный DNS, развернуть кластер (например, K3s).</p>
+        </div>
+
+        <div class="card">
+            <h3>Pet-проекты и Open Source</h3>
+            <p>Придумайте себе задачу. Например, бот для Telegram, который парсит сайт. Заверните его в Docker, напишите пайплайн CI/CD. Затем найдите Open Source проект, который используете, и попробуйте исправить баг или обновить документацию.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© DevOps Engineer. Учебный проект.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера в DevOps | Проекты</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" style="font-weight: bold; font-size: 1.2rem;">DevOps Career</a>
+        <button class="menu-toggle" aria-label="Открыть меню">☰</button>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="roadmap.html">Роадмап</a></li>
+            <li><a href="skills.html">Навыки</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="practice.html">Практика</a></li>
+            <li><a href="resources.html">Ресурсы</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Типовые проекты</h1>
+        <p>Кейсы, которые можно реализовать в качестве pet-проектов или на работе, чтобы прокачать нужные навыки.</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>1. Мониторинг VPS-инфраструктуры</h3>
+                <p>Развертывание Prometheus + Grafana (или Beszel). Настройка Telegram-алертов на падение сервиса или заполнение диска.</p>
+                <p><strong>Стек:</strong> Linux, Docker, Prometheus, Grafana, Bash.</p>
+            </div>
+            <div class="card">
+                <h3>2. CI/CD для pet-проекта</h3>
+                <p>Автоматизация деплоя простого приложения на VPS при пуше в ветку main.</p>
+                <p><strong>Стек:</strong> GitHub Actions, Docker, SSH, Nginx.</p>
+            </div>
+            <div class="card">
+                <h3>3. Docker + Nginx + SSL</h3>
+                <p>Упаковка веб-приложения в Docker Compose, настройка reverse proxy на Nginx и получение SSL-сертификата Let's Encrypt.</p>
+                <p><strong>Стек:</strong> Docker, Nginx, Certbot.</p>
+            </div>
+            <div class="card">
+                <h3>4. Бэкапы PostgreSQL</h3>
+                <p>Настройка ежедневного резервного копирования БД через cron, загрузка бэкапов в S3 (или на другой сервер) и проверка целостности.</p>
+                <p><strong>Стек:</strong> PostgreSQL, Bash, cron, AWS CLI/S3.</p>
+            </div>
+            <div class="card">
+                <h3>5. Fullstack pet-проект</h3>
+                <p>Разработка небольшого приложения (например, на Flask) с базами данных и ручным развертыванием.</p>
+                <p><strong>Стек:</strong> Python/Flask, PostgreSQL, Gunicorn.</p>
+            </div>
+            <div class="card">
+                <h3>6. IaC-стартер</h3>
+                <p>Написание плейбука Ansible для базовой настройки сервера (создание пользователя, установка Docker, настройка ufw).</p>
+                <p><strong>Стек:</strong> Ansible, YAML.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© DevOps Engineer. Учебный проект.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
