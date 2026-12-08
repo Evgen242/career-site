@@ -10,8 +10,9 @@ PERSONAL_DATA = ['CUBY', 'Fornex', 'Kamatera', 'Planfix', 'Evgen242', 'MBSYS', '
 IGNORE_WORDS = ['tcp/ip', 'http/https', 'sre', 'k8s', 'devops', 'ci/cd', 'sla', 'iac', 'vps', 'db', 'api', 'ssh', 'tls', 'ssl', 'dns', 'docker', 'nginx', 'ansible', 'terraform']
 
 def extract_text(html):
-    html = re.sub(r'<nav>.*?</nav>', '', html, flags=re.DOTALL)
-    html = re.sub(r'<footer>.*?</footer>', '', html, flags=re.DOTALL)
+    # Удаляем nav, footer, head, script, style
+    html = re.sub(r'<nav.*?>.*?</nav>', '', html, flags=re.DOTALL)
+    html = re.sub(r'<footer.*?>.*?</footer>', '', html, flags=re.DOTALL)
     html = re.sub(r'<head>.*?</head>', '', html, flags=re.DOTALL)
     html = re.sub(r'<script.*?</script>', '', html, flags=re.DOTALL)
     html = re.sub(r'<style.*?</style>', '', html, flags=re.DOTALL)

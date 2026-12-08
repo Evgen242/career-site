@@ -17,7 +17,6 @@ def audit_files():
             print(f"[FAIL] [{file}] Найдено дублирование meta viewport!")
             issues_found += 1
 
-        # Проверяем наличие переключателя тем (новый класс или старый id)
         if 'class="theme-switcher"' not in content and 'id="theme-toggle"' not in content:
             print(f"[FAIL] [{file}] Отсутствует переключатель темы.")
             issues_found += 1
@@ -38,7 +37,7 @@ def audit_files():
             print("[FAIL] [css/style.css] Отсутствуют стили для переключателя тем.")
             issues_found += 1
         
-        if 'body.light-theme' not in css:
+        if 'body.light-theme' not in css and '[data-theme="light"]' not in css:
             print("[FAIL] [css/style.css] Отсутствуют стили для светлой темы.")
             issues_found += 1
 
