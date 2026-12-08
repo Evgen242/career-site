@@ -2,7 +2,7 @@ import os
 import re
 
 def audit():
-    print("🔍 ЗАПУСК ГЛОБАЛЬНОГО АУДИТА ПРОЕКТА...\n")
+    print("[INFO] ЗАПУСК ГЛОБАЛЬНОГО АУДИТА ПРОЕКТА...\n")
     issues = 0
     html_files = [f for f in os.listdir('.') if f.endswith('.html')]
     
@@ -13,7 +13,7 @@ def audit():
 
         # Проверка viewport
         if 'name="viewport"' not in content:
-            print(f"❌ [{file}] Отсутствует meta viewport (сломается адаптив).")
+            print(f"[FAIL] [{file}] Отсутствует meta viewport (сломается адаптив).")
             issues += 1
 
         # Проверка favicon
@@ -25,24 +25,24 @@ def audit():
         links = re.findall(r'href="([^"]+\.html)"', content)
         for link in links:
             if not os.path.exists(link) and link != '404.html':
-                print(f"❌ [{file}] Битая ссылка: {link} (файл не найден).")
+                print(f"[FAIL] [{file}] Битая ссылка: {link} (файл не найден).")
                 issues += 1
 
         # Проверка на пустые ссылки (href="#")
         if 'href="#"' in content:
-            print(f"⚠️ [{file}] Найдены пустые ссылки href='#' (заглушки).")
+            print(f"[WARN] [{file}] Найдены пустые ссылки href='#' (заглушки).")
             issues += 1
 
         # Проверка дубликатов id (базовая)
         ids = re.findall(r'id="([^"]+)"', content)
         for i in set(ids):
             if ids.count(i) > 1:
-                print(f"❌ [{file}] Дубликат id='{i}'.")
+                print(f"[FAIL] [{file}] Дубликат id='{i}'.")
                 issues += 1
 
         # Проверка семантики (main, nav, footer)
         if '<main' not in content:
-            print(f"⚠️ [{file}] Отсутствует тег <main>.")
+            print(f"[WARN] [{file}] Отсутствует тег <main>.")
             issues += 1
 
     # 2. Проверка CSS
@@ -51,11 +51,11 @@ def audit():
             css = f.read()
             
         if css.count('{') != css.count('}'):
-            print(f"❌ [css/style.css] Непарные фигурные скобки (синтаксическая ошибка).")
+            print(f"[FAIL] [css/style.css] Непарные фигурные скобки (синтаксическая ошибка).")
             issues += 1
         
         if 'var(--bg)' not in css:
-            print(f"⚠️ [css/style.css] Не найдены CSS-переменные (--bg).")
+            print(f"[WARN] [css/style.css] Не найдены CSS-переменные (--bg).")
             issues += 1
 
     # 3. Проверка JS
@@ -64,12 +64,12 @@ def audit():
             js = f.read()
             
         if 'DOMContentLoaded' not in js:
-            print(f"⚠️ [js/main.js] Нет обработчика DOMContentLoaded (скрипт может не работать).")
+            print(f"[WARN] [js/main.js] Нет обработчика DOMContentLoaded (скрипт может не работать).")
             issues += 1
 
-    print(f"\n📊 ИТОГО НАЙДЕНО ПРОБЛЕМ: {issues}")
+    print(f"\n[STAT] ИТОГО НАЙДЕНО ПРОБЛЕМ: {issues}")
     if issues == 0:
-        print("🎉 ПРОЕКТ ИДЕАЛЕН! Можно деплоить.")
+        print("[DONE] ПРОЕКТ ИДЕАЛЕН! Можно деплоить.")
 
 if __name__ == "__main__":
     audit()
