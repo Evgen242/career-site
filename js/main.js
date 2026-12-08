@@ -1,76 +1,73 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Подсветка активного пункта меню
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const navLinks = document.querySelectorAll('.nav-links a');
-    
-    navLinks.forEach(link => {
-        if (link.getAttribute('href') === currentPath) {
-            link.classList.add('active');
-        }
+(() => {
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const themes = ['system', 'light', 'dark'];
+    let selectedTheme = 'system';
+
+    try {
+        const savedTheme = localStorage.getItem('theme');
+        if (themes.includes(savedTheme)) selectedTheme = savedTheme;
+    } catch {}
+
+    function applyTheme() {
+        const preferredTheme = systemTheme.matches ? 'dark' : 'light';
+        root.dataset.theme = selectedTheme === 'system' ? preferredTheme : selectedTheme;
+    }
+
+    applyTheme();
+    root.classList.add('js');
+
+    systemTheme.addEventListener('change', () => {
+        if (selectedTheme === 'system') applyTheme();
     });
 
-    // 2. Мобильное меню
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navRight = document.querySelector('.nav-right');
-    
-    if (menuToggle && navRight) {
-        menuToggle.addEventListener('click', () => {
-            const isOpen = navRight.classList.toggle('show');
-            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
+    document.addEventListener('DOMContentLoaded', () => {
+        const themeButtons = document.querySelectorAll('.theme-btn');
 
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 900) {
-                    navRight.classList.remove('show');
-                    menuToggle.setAttribute('aria-expanded', 'false');
-                }
+        function updateThemeButtons() {
+            themeButtons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.theme === selectedTheme));
+            });
+        }
+
+        updateThemeButtons();
+        themeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                selectedTheme = button.dataset.theme;
+                try {
+                    localStorage.setItem('theme', selectedTheme);
+                } catch {}
+
+                applyTheme();
+                updateThemeButtons();
             });
         });
-    }
 
-    // 3. Segmented Control для тем (System / Light / Dark)
-    const themeBtns = document.querySelectorAll('.theme-btn');
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const nav = document.querySelector('.site-nav');
+        const menuToggle = nav.querySelector('.menu-toggle');
+        const mobileViewport = window.matchMedia('(max-width: 900px)');
 
-    function applyTheme(theme) {
-        let isLight = false;
-        
-        if (theme === 'light') {
-            isLight = true;
-        } else if (theme === 'system') {
-            isLight = !mediaQuery.matches;
-        }
-        
-        if (isLight) {
-            document.body.classList.add('light-theme');
-        } else {
-            document.body.classList.remove('light-theme');
+        function setMenuOpen(isOpen) {
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
         }
 
-        themeBtns.forEach(btn => {
-            if (btn.getAttribute('data-theme') === theme) {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
+        function isMenuOpen() {
+            return menuToggle.getAttribute('aria-expanded') === 'true';
+        }
+
+        menuToggle.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
+        mobileViewport.addEventListener('change', () => setMenuOpen(false));
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && isMenuOpen()) {
+                setMenuOpen(false);
+                menuToggle.focus();
             }
         });
-    }
 
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    applyTheme(savedTheme);
-
-    themeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const newTheme = btn.getAttribute('data-theme');
-            localStorage.setItem('theme', newTheme);
-            applyTheme(newTheme);
+        document.addEventListener('click', event => {
+            if (isMenuOpen() && !nav.contains(event.target)) setMenuOpen(false);
         });
     });
-
-    mediaQuery.addEventListener('change', () => {
-        if (localStorage.getItem('theme') === 'system') {
-            applyTheme('system');
-        }
-    });
-});
+})();

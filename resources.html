@@ -4,37 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Карьера в DevOps | Ресурсы</title>
+    <script src="js/main.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav>
-        <a href="index.html" style="font-weight: bold; font-size: 1.2rem;">DevOps Career</a>
-        
-        <div class="theme-switcher" role="group" aria-label="Выбор темы">
-            <button class="theme-btn" data-theme="system" title="Системная">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                <span>System</span>
-            </button>
-            <button class="theme-btn" data-theme="light" title="Светлая">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                <span>Light</span>
-            </button>
-            <button class="theme-btn" data-theme="dark" title="Тёмная">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                <span>Dark</span>
-            </button>
-        </div>
-
-        <button class="menu-toggle" aria-label="Открыть меню">☰</button>
-        <ul>
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="roadmap.html">Роадмап</a></li>
-            <li><a href="skills.html">Навыки</a></li>
-            <li><a href="projects.html">Проекты</a></li>
-            <li><a href="practice.html">Практика</a></li>
-            <li><a href="resources.html">Ресурсы</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Основная навигация">
+            <a class="logo" href="index.html">DevOps Career</a>
+            <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu">☰</button>
+            <div class="site-menu" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="roadmap.html">Роадмап</a></li>
+                    <li><a href="skills.html">Навыки</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="practice.html">Практика</a></li>
+                    <li><a href="resources.html" aria-current="page">Ресурсы</a></li>
+                </ul>
+                <div class="theme-switcher" role="group" aria-label="Выбор темы">
+                    <button type="button" class="theme-btn" data-theme="system" title="Системная">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        <span>System</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme="light" title="Светлая">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme="dark" title="Тёмная">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <span>Dark</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
 
     <main>
         <h1>Полезные ресурсы</h1>
@@ -67,7 +70,5 @@
     <footer>
         <p>© DevOps Engineer. Учебный проект.</p>
     </footer>
-
-    <script src="js/main.js"></script>
 </body>
 </html>

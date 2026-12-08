@@ -1,12 +1,32 @@
 :root {
+    color-scheme: dark;
     --bg: #0f1419;
     --surface: #1a2028;
     --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #2f81f7;
+    --muted: #9ba6b3;
+    --accent: #69aaff;
     --success: #3fb950;
     --border: #30363d;
+    --nav-highlight: #22364e;
+    --button-bg: #185fc6;
+    --button-hover: #164fa4;
+    --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    --control-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #57606a;
+    --accent: #145bb8;
+    --success: #176b31;
+    --border: #d0d7de;
+    --nav-highlight: #e8f0fc;
+    --card-shadow: 0 8px 20px rgba(31, 35, 40, 0.10);
+    --control-shadow: 0 1px 3px rgba(31, 35, 40, 0.15);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,123 +36,159 @@ body {
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    transition: background-color 0.3s, color 0.3s;
 }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
 
-/* --- Навигация (Flexbox layout) --- */
-nav {
-    background-color: var(--surface);
+.site-header {
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
     position: sticky;
     top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
+    z-index: 10;
+}
+
+.site-nav {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
     align-items: center;
-    height: 64px;
+    gap: 0.5rem;
+    min-height: 64px;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
 }
 
 .logo {
+    justify-self: start;
     color: var(--text);
-    font-weight: bold;
-    font-size: 1.2rem;
-    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
+.logo:hover {
+    color: var(--accent);
+    text-decoration: none;
 }
+
+.site-menu { display: contents; }
+.menu-toggle { display: none; }
 
 .nav-links {
     display: flex;
-    list-style: none;
-    gap: 1.5rem;
     align-items: center;
+    gap: 0.125rem;
+    list-style: none;
 }
 
 .nav-links a {
+    display: block;
+    border-radius: 6px;
     color: var(--muted);
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s;
+    padding: 0.5rem 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.nav-links a:hover, .nav-links a.active {
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    background: var(--nav-highlight);
     color: var(--accent);
+    text-decoration: none;
 }
 
-.menu-toggle {
+.theme-switcher {
     display: none;
-    background: none;
-    border: none;
-    color: var(--text);
-    font-size: 1.5rem;
+    justify-self: end;
+    gap: 0.125rem;
+    padding: 3px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.js .theme-switcher { display: flex; }
+
+.theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 32px;
+    padding: 0.25rem 0.375rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 0.8rem/1.2 var(--font);
     cursor: pointer;
 }
 
-/* --- Адаптив для навигации --- */
-@media (max-width: 900px) {
-    nav {
-        padding: 0 1rem;
-        flex-wrap: wrap;
-        height: auto;
-        min-height: 64px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-    
-    .logo {
-        order: 1;
-    }
-    
-    .menu-toggle {
-        display: block;
-        order: 2;
-    }
-    
-    .nav-right {
-        order: 3;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        margin-top: 1rem;
-        display: none; /* Скрываем по умолчанию */
-    }
-    
-    .nav-right.show {
-        display: flex; /* Показываем при клике на бургер */
-    }
-    
-    .nav-links {
-        flex-direction: column;
-        width: 100%;
-        gap: 0.5rem;
-    }
-    
-    .nav-links li {
-        width: 100%;
-    }
-    
-    .nav-links a {
-        display: block;
-        padding: 0.5rem 0;
-    }
-    
-    .theme-switcher {
-        margin-top: 0.5rem;
-        width: 100%;
-        justify-content: space-between;
-    }
+.theme-btn svg { flex: none; }
+.theme-btn:hover { color: var(--text); }
+.theme-btn[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--control-shadow);
 }
+
+@media (900px < width <= 1060px) {
+    .nav-links a { padding-inline: 0.3125rem; }
+    .theme-btn svg { display: none; }
+}
+
+@media (max-width: 900px) {
+    .site-header { position: static; }
+
+    .site-nav {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: minmax(63px, auto);
+        gap: 0;
+    }
+
+    .js .menu-toggle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font: 1.35rem/1 var(--font);
+        cursor: pointer;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle[aria-expanded="true"] {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .site-menu {
+        display: grid;
+        grid-column: 1 / -1;
+        gap: 0.75rem;
+        padding-block: 0.75rem 1rem;
+        border-top: 1px solid var(--border);
+    }
+
+    .js .menu-toggle[aria-expanded="false"] + .site-menu { display: none; }
+
+    .nav-links { display: grid; }
+    .nav-links a { padding: 0.65rem 0.75rem; }
+    .theme-switcher { justify-self: stretch; }
+    .theme-btn { flex: 1; min-height: 44px; }
+}
+
 /* Контент */
 main { max-width: 1024px; margin: 0 auto; padding: 2rem; min-height: 80vh; }
 h1, h2, h3 { margin-bottom: 1rem; line-height: 1.2; }
@@ -141,17 +197,24 @@ h2 { font-size: 1.8rem; margin-top: 2rem; border-bottom: 1px solid var(--border)
 p { margin-bottom: 1rem; color: var(--muted); }
 
 /* Карточки */
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 1.5rem;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 .card h3 { color: var(--text); margin-top: 0; }
 .card p:last-child { margin-bottom: 0; }
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: var(--card-shadow);
+    }
+}
 
 .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-right: 0.5rem; }
 .badge-must { background: rgba(63, 185, 80, 0.2); color: var(--success); border: 1px solid var(--success); }
@@ -160,7 +223,7 @@ p { margin-bottom: 1rem; color: var(--muted); }
 
 .btn {
     display: inline-block;
-    background: var(--accent);
+    background: var(--button-bg);
     color: #fff;
     padding: 0.8rem 1.5rem;
     border-radius: 6px;
@@ -168,264 +231,17 @@ p { margin-bottom: 1rem; color: var(--muted); }
     margin-top: 1rem;
     transition: background 0.2s;
 }
-.btn:hover { background: #1f6feb; text-decoration: none; }
+.btn:hover { background: var(--button-hover); text-decoration: none; }
 
 footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); margin-top: 4rem; }
+footer p { margin-bottom: 0; }
 
-/* Segmented Control для выбора темы */
-.theme-switcher {
-    display: flex;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 4px;
-    gap: 4px;
-}
-.theme-btn {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
-    font-family: inherit;
-    transition: all 0.2s ease;
-}
-.theme-btn:hover { color: var(--text); }
-.theme-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
-
-/* Адаптив */
 @media (max-width: 768px) {
-    .menu-toggle { display: block; }
-    nav ul {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--surface);
-        padding: 1rem;
-        border-bottom: 1px solid var(--border);
-    }
-    nav ul.show { display: flex; }
-    .theme-btn span { display: none; }
-    .theme-btn { padding: 8px; }
-    .theme-switcher { margin-right: 10px; }
+    main { padding: 1.5rem; }
+    h1 { font-size: 1.8rem; }
 }
 
-/* Светлая тема */
-body.light-theme {
-    --bg: #f6f8fa;
-    --surface: #ffffff;
-    --text: #1f2328;
-    --muted: #656d76;
-    --border: #d0d7de;
-}
-
-/* --- ФИНАЛЬНЫЙ ФИКС АДАПТИВА --- */
-@media (max-width: 768px) {
-    nav {
-        padding: 1rem;
-        flex-wrap: wrap; /* Позволяет кнопкам переноситься, если не хватает места */
-    }
-    
-    /* Меню по умолчанию скрыто */
-    nav ul {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        margin-top: 1rem;
-        background: var(--surface);
-        padding: 1rem;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-    }
-    
-    /* Когда меню открыто (класс .show) — оно видно */
-    nav ul.show {
-        display: flex;
-    }
-    
-    /* Показываем кнопку бургера */
-    .menu-toggle {
-        display: block;
-    }
-    
-    /* Переключатель тем на мобилке прячет текст */
-    .theme-btn span {
-        display: none;
-    }
-    
-    .theme-btn {
-        padding: 8px;
-    }
-    
-    /* Основной контент отступает от прилипшей шапки */
-    main {
-        padding: 1.5rem;
-    }
-    
-    h1 {
-        font-size: 1.8rem; /* Уменьшаем заголовок на мобилке */
-    }
-}
-
-/* --- ФИНАЛЬНЫЙ ФИКС ШАПКИ (Приоритет) --- */
-nav {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    height: 64px !important;
-    padding: 0 2rem !important;
-}
-
-/* Убираем маркеры и ставим в ряд */
-nav ul.nav-links {
-    display: flex !important;
-    flex-direction: row !important;
-    list-style: none !important;
-    gap: 1.5rem !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    align-items: center !important;
-    background: transparent !important;
-    position: static !important;
-    width: auto !important;
-    border: none !important;
-}
-
-nav ul.nav-links li {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-nav ul.nav-links a {
-    color: var(--muted) !important;
-    font-weight: 500 !important;
-    text-decoration: none !important;
-    padding: 0.5rem 0 !important;
-    white-space: nowrap !important;
-}
-
-nav ul.nav-links a:hover,
-nav ul.nav-links a.active {
-    color: var(--accent) !important;
-}
-
-.nav-right {
-    display: flex !important;
-    align-items: center !important;
-    gap: 2rem !important;
-}
-
-/* Фикс для мобильной версии (когда ширина < 900px) */
-@media (max-width: 900px) {
-    nav {
-        padding: 1rem !important;
-        height: auto !important;
-        flex-wrap: wrap !important;
-    }
-    
-    .nav-right {
-        display: none !important; /* Скрыто по умолчанию */
-        width: 100% !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        margin-top: 1rem !important;
-    }
-    
-    .nav-right.show {
-        display: flex !important; /* Показывается при клике */
-    }
-    
-    nav ul.nav-links {
-        flex-direction: column !important;
-        width: 100% !important;
-        align-items: flex-start !important;
-        gap: 0.5rem !important;
-    }
-    
-    nav ul.nav-links a {
-        display: block !important;
-        width: 100% !important;
-    }
-    
-    .theme-switcher {
-        margin-top: 1rem !important;
-        width: 100% !important;
-        justify-content: space-between !important;
-    }
-}
-
-/* --- ЖЕСТКИЙ ФИКС (CSS GRID) --- */
-nav {
-    display: grid !important;
-    grid-template-columns: 1fr auto !important; /* Логотип слева, тема справа */
-    grid-template-areas: 
-        "logo theme"
-        "links links" !important;
-    gap: 1rem !important;
-    padding: 1rem 2rem !important;
-    align-items: center !important;
-    height: auto !important;
-}
-
-.logo {
-    grid-area: logo !important;
-}
-
-/* Переключатель тем перекидываем вправо */
-.theme-switcher {
-    grid-area: theme !important;
-    justify-self: end !important;
-    display: flex !important;
-    background: var(--surface) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 8px !important;
-    padding: 4px !important;
-    gap: 4px !important;
-}
-
-/* Ссылки ставим во вторую строку, ровным рядом */
-nav ul, nav ul.nav-links, .nav-right {
-    grid-area: links !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    list-style: none !important;
-    gap: 1.5rem !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
-    background: transparent !important;
-    border: none !important;
-}
-
-nav ul li {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-nav ul a {
-    color: var(--muted) !important;
-    font-weight: 500 !important;
-    text-decoration: none !important;
-    padding: 0.5rem 0 !important;
-    white-space: nowrap !important;
-}
-
-nav ul a:hover, nav ul a.active {
-    color: var(--accent) !important;
-}
-
-/* Прячем бургер на десктопе, так как меню всегда открыто во второй строке */
-.menu-toggle {
-    display: none !important;
+@media (prefers-reduced-motion: reduce) {
+    .card, .btn { transition: none; }
+    .card:hover { transform: none; }
 }
