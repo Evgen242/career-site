@@ -42,3 +42,19 @@ text_audit.py — проверка текстов на канцеляризмы 
 mobile_audit.py — проверка мобильного адаптива.
 
 global_audit.py — глобальная проверка проекта.
+
+## Запуск через Docker
+Для тех, у кого установлен Docker, проект можно запустить в изолированном контейнере (Nginx Alpine).
+
+**Сборка образа:**
+```bash
+docker build -t career-site:v1 .
+Запуск контейнера:
+
+bash
+docker run -d -p 8080:80 --name career-site career-site:v1
+Проверка:
+Сайт будет доступен по адресу http://localhost:8080
+
+bash
+curl -I http://localhost:8080
