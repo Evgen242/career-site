@@ -3,7 +3,7 @@
 Mногостраничный статический сайт-гайд о том, как построить карьеру в DevOps
 
 ## Ссылка на прод
-Saй� задеплоен на Netlify: https://career-site-un5o.netlify.app
+Сайт задеплоен на Netlify: https://career-site-un5o.netlify.app
 
 Автоматический деплой настроен: каждый push в ветку `master` обновляет сайт.
 
