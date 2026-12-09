@@ -1,0 +1,12 @@
+.git
+.github
+*.py
+*.md
+audit.py
+global_audit.py
+text_audit.py
+mobile_audit.py
+run_all_audits.py
+fix_*.py
+update_*.py
+__pycache__/
