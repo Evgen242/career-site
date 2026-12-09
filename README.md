@@ -33,7 +33,7 @@ Mногостраничный статический сайт-гайд о том
 ```bash
 python -m http.server 8000
 ```
-Ot.крыть страницу http://localhost:8000
+Открыть страницу http://localhost:8000
 
 ## Запуск через Docker
 Проект упакован в Docker-образ на базе Nginx Alpine.
